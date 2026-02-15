@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | The Mumma's Mathri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#b86b2b,#8b4513);
+  overflow:hidden;
+}
+
+/* Floating background circles */
+body::before,
+body::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.1);
+}
+
+body::before{
+  width:300px;
+  height:300px;
+  top:-80px;
+  left:-80px;
+}
+
+body::after{
+  width:250px;
+  height:250px;
+  bottom:-70px;
+  right:-70px;
+}
+
+/* Login Card */
+.login-box{
+  position:relative;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  width:350px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  color:#fff;
+  text-align:center;
+  animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.login-box h2{
+  margin-bottom:10px;
+}
+
+.login-box p{
+  font-size:14px;
+  margin-bottom:25px;
+  opacity:0.9;
+}
+
+/* Input Fields */
+.input-box{
+  position:relative;
+  margin-bottom:20px;
+}
+
+.input-box input{
+  width:100%;
+  padding:12px 40px 12px 12px;
+  border:none;
+  border-radius:30px;
+  outline:none;
+  font-size:14px;
+}
+
+.input-box i{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#8b4513;
+}
+
+/* Remember */
+.options{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.options label{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* Button */
+.login-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#8b4513;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  background:#ffe4c4;
+}
+
+/* Footer */
+.extra{
+  margin-top:20px;
+  font-size:13px;
+}
+
+.extra a{
+  color:#fff;
+  text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <h2>Welcome Back 👋</h2>
+  <p>Login to The Mumma's Mathri</p>
+
+  <div class="input-box">
+    <input type="email" placeholder="Enter Email" required>
+  </div>
+
+  <div class="input-box">
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <i onclick="togglePassword()">👁</i>
+  </div>
+
+  <div class="options">
+    <label>
+      <input type="checkbox"> Remember Me
+    </label>
+    <a href="#">Forgot?</a>
+  </div>
+
+  <button class="login-btn" onclick="login()">Login</button>
+
+  <div class="extra">
+    Don't have account? <a href="#">Sign Up</a><br><br>
+    <a href="index.html">← Back to Home</a>
+  </div>
+</div>
+
+<script>
+function togglePassword(){
+  const pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function login(){
+  alert("Login Successful ❤️\nWelcome to The Mumma's Mathri!");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

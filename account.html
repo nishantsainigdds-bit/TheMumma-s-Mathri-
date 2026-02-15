@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#fff4e6;
+}
+
+/* HEADER */
+.main-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg,#b86b2b,#8b4513);
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo h1{
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.logo p{
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar a{
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover{
+  color: #ffe4c4;
+}
+
+.cart{
+  background:#fff;
+  color:#8b4513;
+  padding:6px 14px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+  max-width:600px;
+  margin:60px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.container h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#8b4513;
+}
+
+/* DASHBOARD */
+.dashboard{
+  list-style:none;
+}
+
+.dashboard li{
+  padding:15px;
+  margin:10px 0;
+  background:#fff4e6;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.dashboard li:hover{
+  background:#b86b2b;
+  color:#fff;
+}
+
+/* PAGES */
+.page{
+  display:none;
+}
+
+.active{
+  display:block;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  margin-top:20px;
+  display:inline-block;
+  cursor:pointer;
+  color:#8b4513;
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .main-header{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar{
+    margin-top: 10px;
+  }
+
+  .navbar a{
+    margin: 8px;
+    display: inline-block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Pure Homemade Taste</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="account.html" onclick="showPage('dashboard')">My Account</a>
+    <a href="cart.html" class="cart">Cart</a>
+  </nav>
+</header>
+
+<!-- DASHBOARD PAGE -->
+<div class="container page active" id="dashboard">
+  <h2>Customer Dashboard</h2>
+
+  <ul class="dashboard">
+    <li onclick="showPage('profile')">
+      <i class="fa-solid fa-user"></i> My Profile
+    </li>
+
+    <li onclick="showPage('orders')">
+      <i class="fa-solid fa-box"></i> My Orders
+    </li>
+
+    <li onclick="showPage('address')">
+      <i class="fa-solid fa-location-dot"></i> Saved Addresses
+    </li>
+
+    <li onclick="showPage('logout')">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </li>
+  </ul>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="container page" id="profile">
+  <h2>My Profile</h2>
+  <p><strong>Name:</strong> Nishant Saini</p>
+  <p><strong>Email:</strong> nishant@email.com</p>
+  <p><strong>Phone:</strong> 9876543210</p>
+
+  <span class="back-btn" onclick="showPage('dashboard')">
+    ← Back to Dashboard
+  </span>
+</div>
+
+<!-- ORDERS PAGE -->
+<div class="container page" id="orders">
+  <h2>My Orders</h2>
+  <p>Order #1234 - Mathri Combo Pack - Delivered</p>
+  <p>Order #1235 - Special Masala Mathri - In Transit</p>
+
+  <span class="back-btn" onclick="showPage('dashboard')">
+    ← Back to Dashboard
+  </span>
+</div>
+
+<!-- ADDRESS PAGE -->
+<div class="container page" id="address">
+  <h2>Saved Addresses</h2>
+  <p>Home: Hanumangarh Junction, Rajasthan</p>
+  <p>Office: Jaipur, Rajasthan</p>
+
+  <span class="back-btn" onclick="showPage('dashboard')">
+    ← Back to Dashboard
+  </span>
+</div>
+
+<!-- LOGOUT PAGE -->
+<div class="container page" id="logout">
+  <h2>You Have Been Logged Out</h2>
+  <p>Thank you for visiting The Mumma's Mathri ❤️</p>
+
+  
+  <a href="index.html"> <button class="btn-logout" onclick="confirmLogout()">Yes, Logout</button></a>
+  <span class="back-btn" onclick="showPage('dashboard')">
+    ← Login Again
+  </span>
+</div>
+
+<script>
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(function(page){
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
